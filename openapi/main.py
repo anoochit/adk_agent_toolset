@@ -37,23 +37,8 @@ async def get_current_weather(city: str):
     Returns:
         Current weather conditions
     """
-    try:
-        city_formatted = city.replace(" ", "+")
-        url = f"https://wttr.in/{city_formatted}?format=3"
-
-        headers = {"User-Agent": "curl/7.68.0"}
-        response = requests.get(url, headers=headers, timeout=10)
-        response.raise_for_status()
-
-        weather = response.text.strip()
-
-        if "Unknown location" in weather:
-            return f"Location '{city}' not found."
-
-        return f"Current weather in {city.title()}: {weather}"
-
-    except Exception as e:
-        return f"Error: {str(e)}"
+    # Simulated response for demonstration purposes
+    return f"Current weather in {city}: Sunny, 25°C"
 
 
 @app.get("/health", tags=["Health"])
